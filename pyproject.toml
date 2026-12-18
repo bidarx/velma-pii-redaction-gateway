@@ -1,0 +1,44 @@
+[project]
+name = "voice-redaction-gateway"
+version = "0.2.1"
+description = "Redact PII and PHI from live call audio and transcripts before they reach an LLM, webhook or storage: a fail-closed WebSocket gateway using Modulate Velma streaming redaction"
+readme = "README.md"
+keywords = ["pii-redaction", "phi-redaction", "audio-redaction", "pii", "phi", "deidentification", "voice-agents", "llm-guardrails", "call-recordings", "data-privacy", "websocket", "modulate", "velma"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Communications :: Telephony",
+  "License :: OSI Approved :: MIT License",
+]
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "websockets>=13",
+  "httpx>=0.27",
+]
+
+[project.urls]
+Homepage = "https://github.com/modulate-ai/velma-pii-redaction-gateway"
+Documentation = "https://docs.modulate.ai/get-started/pii"
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=0.24"]
+
+[project.scripts]
+redaction-gateway = "redaction_gateway.__main__:main"
+gateway-replay = "redaction_gateway.replay:main"
+gateway-leaktest = "redaction_gateway.leaktest:main"
+mock-velma-redaction = "redaction_gateway.mock_velma:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/redaction_gateway"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]

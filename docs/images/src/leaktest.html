@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}body{background:#1b1917;width:1100px;font-family:-apple-system,"SF Pro Display",sans-serif}
+.win{width:1100px;background:#1b1917;border-radius:0;overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#2a2725}
+.bar i{width:12px;height:12px;border-radius:50%;background:#e5483d}.bar i:nth-child(2){background:#e0a030}.bar i:nth-child(3){background:#35b784}
+.bar span{margin-left:10px;color:#a49e95;font-size:12.5px}
+pre{padding:16px 20px 20px;color:#e9e4db;font:13px/1.55 ui-monospace,"SF Mono",Menlo,monospace;white-space:pre-wrap;word-break:break-word}
+.cmd{color:#35b784}.tag{background:#e5483d;color:#fff;border-radius:4px;padding:0 3px;font-weight:600}.bad{color:#ff7a6e}.ok{color:#5fd7a6}
+</style><div class="win"><div class="bar"><i></i><i></i><i></i><span>gateway-leaktest: live Velma, 10 clips</span></div><pre><span class="cmd">$ uv run gateway-leaktest --velma live --speed 1 --check-audio</span>
+Gateway leak test, Velma live
+10 clips, 91s of audio, speed x1, 89s wall time
+Searched: wire (what the caller received), files (transcripts, LLM summaries), webhook bodies, LLM requests, audit database, gateway logs, redacted audio (re-transcribed)
+Received by the sinks: 29 webhook calls, 10 LLM requests
+clip     entity class                  planted value                tags  result
+PLN-01   Professional License Number   RN-448291                       1<b class="ok">  ok</b>
+A-04     Aliases                       Big Jules                       1<b class="ok">  ok</b>
+AB-03    Account balances              $18,340.22                      1<b class="ok">  ok</b>
+ADLN-02  AU Driver&#x27;s license Number    1928374                         1<b class="ok">  ok</b>
+ARC-01   Account Recovery Code         RC-8827-4491                    1<b class="ok">  ok</b>
+BI-01    Beneficiary info              my spouse, Anna Kowalski        3<b class="ok">  ok</b>
+BT-01    Blood Type                    O negative                      1<b class="ok">  ok</b>
+C-02     Country                       Germany                         2<b class="ok">  ok</b>
+CH-01    Criminal History              a misdemeanor DUI               1<b class="ok">  ok</b>
+DI-01    Device IDs                    IMEI-359872104928371            1<b class="ok">  ok</b>
+Lag after the end of speech, 19 utterances: p50 1969 ms, p95 2669 ms, max 2963 ms
+<b class="ok">PASS: 0 leak(s)</b></pre></div><script>document.documentElement.dataset.h=Math.ceil(document.body.getBoundingClientRect().height)</script>

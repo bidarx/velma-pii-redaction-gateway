@@ -1,0 +1,75 @@
+{
+  "velma": "live",
+  "scenario": null,
+  "speed": 1.0,
+  "checked_audio": true,
+  "clips": [
+    {
+      "script_id": "PLN-01",
+      "entity_class": "Professional License Number",
+      "tags": 1,
+      "result": "ok"
+    },
+    {
+      "script_id": "A-04",
+      "entity_class": "Aliases",
+      "tags": 1,
+      "result": "ok"
+    },
+    {
+      "script_id": "AB-03",
+      "entity_class": "Account balances",
+      "tags": 1,
+      "result": "ok"
+    },
+    {
+      "script_id": "ADLN-02",
+      "entity_class": "AU Driver's license Number",
+      "tags": 1,
+      "result": "ok"
+    },
+    {
+      "script_id": "ARC-01",
+      "entity_class": "Account Recovery Code",
+      "tags": 1,
+      "result": "ok"
+    },
+    {
+      "script_id": "BI-01",
+      "entity_class": "Beneficiary info",
+      "tags": 3,
+      "result": "ok"
+    },
+    {
+      "script_id": "BT-01",
+      "entity_class": "Blood Type",
+      "tags": 1,
+      "result": "ok"
+    },
+    {
+      "script_id": "C-02",
+      "entity_class": "Country",
+      "tags": 1,
+      "result": "ok"
+    },
+    {
+      "script_id": "CH-01",
+      "entity_class": "Criminal History",
+      "tags": 1,
+      "result": "ok"
+    },
+    {
+      "script_id": "DI-01",
+      "entity_class": "Device IDs",
+      "tags": 1,
+      "result": "ok"
+    }
+  ],
+  "leaks": [],
+  "lag": {
+    "utterances": 19,
+    "p50_ms": 1969,
+    "p95_ms": 2669,
+    "max_ms": 2963
+  }
+}

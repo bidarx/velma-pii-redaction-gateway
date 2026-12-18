@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+#p { width: 1200px; padding: 30px 40px 28px; background: radial-gradient(500px 300px at 100% 0%, rgba(229,72,61,.10), rgba(229,72,61,0) 70%), radial-gradient(500px 300px at 0% 100%, rgba(53,183,132,.12), rgba(53,183,132,0) 70%), #f6f4ef; }
+.ttl { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #e5483d; }
+h2 { font-size: 26px; letter-spacing: -.025em; margin-top: 6px; }
+.row { display: grid; grid-template-columns: 1fr 40px 1.25fr 40px 1fr; align-items: stretch; margin-top: 20px; }
+.col { background: #fff; border: 1px solid #e9e4db; border-radius: 18px; padding: 18px 20px; box-shadow: 0 24px 48px -26px rgba(27,25,23,.28); }
+.col.mid { display: flex; flex-direction: column; background: #1b1917; border-color: #1b1917; color: #fff; }
+.h { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: #a49e95; }
+.h b { width: 20px; height: 20px; border-radius: 50%; background: #1b1917; color: #fff; display: grid; place-items: center; font-size: 11px; }
+.mid .h { color: #e5483d; } .mid .h b { background: #e5483d; }
+.t { font-size: 17px; font-weight: 720; letter-spacing: -.015em; margin-top: 10px; }
+.d { font-size: 13px; line-height: 1.5; color: #6c675f; margin-top: 6px; }
+.mid .d { color: #cfc9bf; }
+.wave { display: flex; align-items: center; gap: 3px; height: 44px; margin-top: 14px; }
+.wave i { flex: 1; border-radius: 3px; background: #a49e95; }
+.out i { background: #35b784; } .out i.s { background: #e9e4db; height: 3px !important; }
+.in i.s { background: #e5483d; } .wave.in { height: 96px; }
+.steps { margin-top: 12px; display: grid; gap: 7px; flex: 1; grid-auto-rows: 1fr; }
+.steps div { font-size: 13px; background: #2a2725; border-radius: 8px; padding: 7px 10px; display: flex; gap: 8px; align-items: center; }
+.steps em { font-style: normal; color: #35b784; font-weight: 700; }
+.arrow { display: grid; place-items: center; color: #a49e95; }
+.arrow svg { width: 26px; height: 26px; }
+.txt { font-size: 13px; line-height: 1.5; margin-top: 12px; background: #f6f4ef; border-radius: 10px; padding: 8px 10px; }
+.raw { color: #a49e95; text-decoration: line-through; text-decoration-color: #e5483d; }
+.tag { background: #1b1917; color: #fff; font-size: 11px; font-weight: 600; padding: 0 6px; border-radius: 5px; }
+.sinks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px; }
+.sinks span { font-size: 12px; font-weight: 600; text-align: center; background: #e3f6ee; color: #1c9a68; padding: 6px 0; border-radius: 8px; }
+.foot { margin-top: 20px; display: flex; gap: 12px; font-size: 12.5px; color: #6c675f; }
+.foot span { background: #fff; border: 1px solid #e9e4db; border-radius: 999px; padding: 5px 14px; font-weight: 600; color: #1b1917; }
+</style></head><body><div id="p">
+<div class="ttl">How a call flows</div>
+<h2>Audio in, redacted audio and text out</h2>
+<div class="row">
+  <div class="col"><div class="h"><b>1</b>Caller</div><div class="t">Streams audio over /ws</div><div class="d">Bearer token, then audio frames.</div>
+    <div class="wave in" id="a"></div><div class="txt"><span class="raw">My license number is RN-448291.</span></div></div>
+  <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+  <div class="col mid"><div class="h"><b>2</b>Gateway + Velma</div><div class="t">Redact, check, release</div>
+    <div class="steps"><div><em>01</em>Forward audio to Velma streaming redaction</div><div><em>02</em>Pair each utterance with its redacted MP3</div><div><em>03</em>Validate types, timings and tags</div><div><em>04</em>Queue per sink, audit counts only</div></div></div>
+  <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+  <div class="col"><div class="h"><b>3</b>Downstream</div><div class="t">Only redacted output</div>
+    <div class="wave out" id="b"></div><div class="txt">My license number is <span class="tag">pii:professional_license</span>.</div>
+    <div class="sinks"><span>Caller echo</span><span>Files</span><span>Webhook</span><span>LLM</span></div></div>
+</div>
+<div class="foot"><span>Raw audio reaches no sink, log or database</span><span>Audit log stores counts, never text</span><span>Credentials masked in every log</span></div>
+</div>
+<script>
+const h=[30,55,70,45,80,60,35,65,85,50,40,75,60,45,70,55,30,65,80,50];
+for (const [id,cls] of [['a','s'],['b','s']]) { const w=document.getElementById(id); h.forEach((v,i)=>{const e=document.createElement('i');e.style.height=v+'%';if(i>=8&&i<=11){e.className='s'; if(id==='a'){e.style.height=v+'%'}}w.appendChild(e);}); }
+</script><script>document.documentElement.dataset.h=Math.ceil(document.body.getBoundingClientRect().height)</script></body></html>

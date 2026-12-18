@@ -1,0 +1,122 @@
+[
+  {
+    "script_id": "PLN-01",
+    "category": "Employment Data",
+    "entity_class": "Professional License Number",
+    "text": "Hi, thanks for picking up. My license number is RN-448291, could you confirm that's correct? Let me know if you need anything else from me.",
+    "value": "RN-448291",
+    "duration_sec": 9.7,
+    "file": "audio/PLN-01.mp3",
+    "head_sha256": "1ef7510c1d01dbc2779f57e90d4187cf9ae61505768671a763da3cd623a6b308",
+    "voice": "American Male 2",
+    "tts_engine": "kokoro"
+  },
+  {
+    "script_id": "A-04",
+    "category": "Full Name",
+    "entity_class": "Aliases",
+    "text": "Good afternoon, thanks so much for your patience. Friends know me as Big Jules, in case that's on an old file. Thanks so much, I know it's a busy day for you.",
+    "value": "Big Jules",
+    "duration_sec": 10.8,
+    "file": "audio/A-04.mp3",
+    "head_sha256": "9f39674f850f1c1f19d4ce8faf0821f8f105265f4428d0f75323ad63e0268087",
+    "voice": "British Male 1",
+    "tts_engine": "kokoro"
+  },
+  {
+    "script_id": "AB-03",
+    "category": "Financial Data",
+    "entity_class": "Account balances",
+    "text": "Hi there, I hope you can help me with something. The balance on the account right now is $18,340.22. I really appreciate your help with this today.",
+    "value": "$18,340.22",
+    "duration_sec": 10.4,
+    "file": "audio/AB-03.mp3",
+    "head_sha256": "d1ddccf609643220e24cb675db9453ea6d18cc20a21c2b791dd34dede98c05b1",
+    "voice": "Indian/South Asian Female 1",
+    "tts_engine": "chatterbox"
+  },
+  {
+    "script_id": "ADLN-02",
+    "category": "Identification Numbers",
+    "entity_class": "AU Driver's license Number",
+    "text": "Hey, sorry to bother you again today. My driver's license number on file should be 1928374. Take your time pulling that up, no rush at all.",
+    "value": "1928374",
+    "duration_sec": 10.6,
+    "file": "audio/ADLN-02.mp3",
+    "head_sha256": "393549605b5645a30b0a45969084178bd5493d75a85545a350dbe4a11d80b295",
+    "voice": "American Female 1",
+    "tts_engine": "kokoro"
+  },
+  {
+    "script_id": "ARC-01",
+    "category": "Security & Verification",
+    "entity_class": "Account Recovery Code",
+    "text": "Hi, thanks for picking up. My recovery code is RC-8827-4491, I saved it when I set up the account. Let me know if you need anything else from me.",
+    "value": "RC-8827-4491",
+    "duration_sec": 9.5,
+    "file": "audio/ARC-01.mp3",
+    "head_sha256": "554e4f6b28504cc0a46bb1ff9d19af1b7bd8e6bcfa018a529f74c9744042feb6",
+    "voice": "Irish Female 1",
+    "tts_engine": "chatterbox"
+  },
+  {
+    "script_id": "BI-01",
+    "category": "Insurance",
+    "entity_class": "Beneficiary info",
+    "text": "Hi, thanks for picking up. I'd like to list my spouse, Anna Kowalski, as my primary beneficiary. Let me know if you need anything else from me.",
+    "value": "my spouse, Anna Kowalski",
+    "duration_sec": 8.18,
+    "file": "audio/BI-01.mp3",
+    "head_sha256": "581d13934918d61cd2c2a5a8eed40e1dd4f47ce8cd878552568c4612afad0733",
+    "voice": "Australian Female 1",
+    "tts_engine": "chatterbox"
+  },
+  {
+    "script_id": "BT-01",
+    "category": "Health Data",
+    "entity_class": "Blood Type",
+    "text": "Hi, thanks for picking up. My blood type is O negative, in case that's needed for the chart. Let me know if you need anything else from me.",
+    "value": "O negative",
+    "duration_sec": 8.28,
+    "file": "audio/BT-01.mp3",
+    "head_sha256": "68a46eb056aebd328297f564bfe46a5a4e57fce19089150c06ff1ec7501a68fd",
+    "voice": "American Male 2",
+    "tts_engine": "kokoro"
+  },
+  {
+    "script_id": "C-02",
+    "category": "Contact Information",
+    "entity_class": "Country",
+    "text": "Hey, sorry to bother you again today. The billing address is in Germany, not the US. Take your time pulling that up, no rush at all.",
+    "value": "Germany",
+    "duration_sec": 6.94,
+    "file": "audio/C-02.mp3",
+    "head_sha256": "462c75e20369d5721150a0387703e1c0386a6e7d5aa3de796c4893f3e4c4752c",
+    "voice": "Australian Male 1",
+    "tts_engine": "chatterbox"
+  },
+  {
+    "script_id": "CH-01",
+    "category": "General Information",
+    "entity_class": "Criminal History",
+    "text": "Hi, thanks for picking up. I do have a prior conviction for a misdemeanor DUI from a few years back. Let me know if you need anything else from me.",
+    "value": "a misdemeanor DUI",
+    "duration_sec": 7.88,
+    "file": "audio/CH-01.mp3",
+    "head_sha256": "ebb940074bf1d7397869994c22c2e4ccbc23955f07eeca46b8eaf6cb658673f4",
+    "voice": "Indian/South Asian Female 1",
+    "tts_engine": "chatterbox"
+  },
+  {
+    "script_id": "DI-01",
+    "category": "Digital identifiers",
+    "entity_class": "Device IDs",
+    "text": "Hi, thanks for picking up. The device ID on my phone is IMEI-359872104928371. Let me know if you need anything else from me.",
+    "value": "IMEI-359872104928371",
+    "duration_sec": 9.12,
+    "file": "audio/DI-01.mp3",
+    "head_sha256": "9ab60059ff54987b333602da4e992b29a97fd2450876e0b5f2c5d098247c6fa2",
+    "voice": "British Male 2",
+    "tts_engine": "chatterbox"
+  }
+]

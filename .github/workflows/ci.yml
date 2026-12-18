@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Install (the dev group, with pytest, is included by uv sync)
+        run: uv sync
+      - name: Tests
+        run: uv run pytest -q
+      - name: Leak test against the mock Velma (fails the build if a planted value, key or token comes out)
+        run: uv run gateway-leaktest
+      - name: Is the live Velma key available? (this prints true or false, never the key)
+        id: live
+        run: echo "available=${{ secrets.VELMA_API_KEY != '' }}" >> "$GITHUB_OUTPUT"
+      - name: Leak test against live Velma (only on pushes, and only when the secret is set)
+        if: ${{ github.event_name == 'push' && steps.live.outputs.available == 'true' }}
+        env:
+          VELMA_API_KEY: ${{ secrets.VELMA_API_KEY }}  # visible to this step only
+        run: uv run gateway-leaktest --velma live --speed 1 --check-audio

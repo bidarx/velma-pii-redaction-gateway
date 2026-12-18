@@ -1,0 +1,22 @@
+# Render Blueprint: the "Deploy to Render" button in the README reads this file.
+# Render asks for VELMA_API_KEY when you deploy. It is not stored in the repo.
+services:
+  - type: web
+    name: velma-pii-redaction-gateway
+    runtime: docker
+    # The audit log (SQLite) and the file sink live on a disk, and the free plan has none.
+    plan: starter
+    healthCheckPath: /healthz
+    disk:
+      name: gateway
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: VELMA_API_KEY
+        sync: false
+      # Callers send "Authorization: Bearer <token>". Render generates one (at least 16 characters).
+      # Read it in the Render dashboard under Environment.
+      - key: GATEWAY_TOKEN
+        generateValue: true
+      - key: PORT
+        value: "8080"
